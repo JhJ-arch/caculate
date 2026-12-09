@@ -119,21 +119,21 @@
                 <tr class="bg-purple-50/40">
                   <td class="py-3 px-3 sm:px-4 font-bold text-purple-800">🏆 마스터 (Master)</td>
                   <td class="py-3 px-3 sm:px-4 font-semibold text-slate-800">18개 이상</td>
-                  <td class="py-3 px-3 sm:px-4 font-semibold text-purple-700">5분 30초 이내</td>
+                  <td class="py-3 px-3 sm:px-4 font-semibold text-purple-700">8분 이내</td>
                 </tr>
                 <tr class="bg-amber-50/30">
                   <td class="py-3 px-3 sm:px-4 font-bold text-amber-700">🥇 숙련 (Proficient)</td>
                   <td class="py-3 px-3 sm:px-4 font-semibold text-slate-800">15개 이상</td>
-                  <td class="py-3 px-3 sm:px-4 font-semibold text-amber-700">7분 30초 이내</td>
+                  <td class="py-3 px-3 sm:px-4 font-semibold text-amber-700">10분 이내</td>
                 </tr>
                 <tr class="bg-sky-50/30">
                   <td class="py-3 px-3 sm:px-4 font-bold text-sky-700">🥈 성장 (Developing)</td>
                   <td class="py-3 px-3 sm:px-4 font-semibold text-slate-800">12개 이상</td>
-                  <td class="py-3 px-3 sm:px-4 font-semibold text-sky-700">9분 30초 이내</td>
+                  <td class="py-3 px-3 sm:px-4 font-semibold text-sky-700">12분 이내</td>
                 </tr>
                 <tr>
                   <td class="py-3 px-3 sm:px-4 font-bold text-emerald-700">🌱 연습 필요 (Beginner)</td>
-                  <td class="py-3 px-3 sm:px-4 text-slate-500" colspan="2">11개 이하 또는 9분 30초 초과</td>
+                  <td class="py-3 px-3 sm:px-4 text-slate-500" colspan="2">11개 이하 또는 12분 초과</td>
                 </tr>
               </tbody>
             </table>
@@ -782,10 +782,10 @@
         }
       });
 
-      // 교실 실측 데이터 기반 티어 판정 로직 (20문제 기준)
-      // 🏆 마스터: 정답 18개 이상 & 5분 30초(330초) 이내 (교실 최상위 1~2명 수준)
-      // 🥇 숙련: 정답 15개 이상 & 7분 30초(450초) 이내 (상위 5~7명 수준)
-      // 🥈 성장: 정답 12개 이상 & 9분 30초(570초) 이내 (평균 10명 내외 수준)
+      // 완화된 교실 데이터 기반 티어 판정 로직 (20문제 기준)
+      // 🏆 마스터: 정답 18개 이상 & 8분(480초) 이내
+      // 🥇 숙련: 정답 15개 이상 & 10분(600초) 이내
+      // 🥈 성장: 정답 12개 이상 & 12분(720초) 이내
       // 🌱 연습 필요: 그 외
       const sec = state.elapsedSeconds;
       let tier = {
@@ -795,7 +795,7 @@
         feedback: '',
       };
 
-      if (correctCount >= 18 && sec <= 330) {
+      if (correctCount >= 18 && sec <= 480) {
         tier = {
           icon: '🏆',
           title: '마스터 (Master)',
@@ -803,30 +803,30 @@
           feedback:
             '대단해요! 우리 반 최상위권 속도와 정확도로 두 자릿수 곱셈과 세 자릿수 나눗셈을 완벽하게 정복했습니다.',
         };
-      } else if (correctCount >= 15 && sec <= 450) {
+      } else if (correctCount >= 15 && sec <= 600) {
         tier = {
           icon: '🥇',
           title: '숙련 (Proficient)',
           badgeClass: 'bg-amber-50 border-amber-300 text-amber-900',
           feedback:
             correctCount >= 18
-              ? '정확도는 이미 마스터 수준이에요! 풀이 시간을 5분 30초 이내로 조금만 더 단축하면 마스터 등급에 도달할 수 있어요!'
+              ? '정확도는 이미 마스터 수준이에요! 풀이 시간을 8분 이내로 조금만 더 단축하면 마스터 등급에 도달할 수 있어요!'
               : '연산 원리를 정확히 이해하고 안정적으로 문제를 해결했어요! 실수를 조금만 더 줄이면 마스터 등급에 도전할 수 있습니다.',
         };
-      } else if (correctCount >= 12 && sec <= 570) {
+      } else if (correctCount >= 12 && sec <= 720) {
         tier = {
           icon: '🥈',
           title: '성장 (Developing)',
           badgeClass: 'bg-sky-50 border-sky-300 text-sky-900',
           feedback:
             correctCount >= 15
-              ? '문제를 아주 잘 풀었어요! 풀이 시간을 7분 30초 이내로 줄이는 연습을 하면 바로 숙련(Proficient) 등급이 됩니다.'
+              ? '문제를 아주 잘 풀었어요! 풀이 시간을 10분 이내로 줄이는 연습을 하면 바로 숙련(Proficient) 등급이 됩니다.'
               : '기본 계산 방법은 잘 알고 있어요! 받아올림과 나눗셈의 뺄셈 과정을 차근차근 확인해 정답을 15개 이상으로 늘려보세요.',
         };
       } else {
-        if (correctCount >= 12 && sec > 570) {
+        if (correctCount >= 12 && sec > 720) {
           tier.feedback =
-            '12개 이상 정확히 맞혔어요! 다음에는 9분 30초 이내로 조금만 더 속도감을 높여 성장(Developing) 등급에 도전해 보세요.';
+            '12개 이상 정확히 맞혔어요! 다음에는 12분 이내로 조금만 더 속도감을 높여 성장(Developing) 등급에 도전해 보세요.';
         } else {
           tier.feedback =
             '조급해하지 말고 연습장에 자릿수를 맞추어 차근차근 세로셈으로 계산하는 연습부터 다시 시작해 보아요!';
@@ -835,11 +835,11 @@
 
       // 1번 방식 종합 점수 계산 (총 100점 만점):
       // - 기본 점수: 정답 개수 × 4점 (최대 80점)
-      // - 원래 시간 보너스: 기준 9분 30초(570초)에서 소요 시간을 뺀 뒤 12초당 1점 (5분 30초 이내 시 최대 20점)
+      // - 원래 시간 보너스: 기준 12분(720초)에서 소요 시간을 뺀 뒤 12초당 1점 (8분 이내 시 최대 20점)
       // - 오답 감점: 오답 1개당 시간 보너스에서 -3점 차감 (최저 0점까지만 차감하여 기본 점수 보호)
       const wrongCount = 20 - correctCount;
       const baseScore = correctCount * 4;
-      const rawTimeBonus = Math.min(20, Math.max(0, Math.floor((570 - sec) / 12)));
+      const rawTimeBonus = Math.min(20, Math.max(0, Math.floor((720 - sec) / 12)));
       const wrongPenalty = wrongCount * 3;
       const netTimeBonus = Math.max(0, rawTimeBonus - wrongPenalty);
       const totalScore = baseScore + netTimeBonus;
